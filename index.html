@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microsoft Word Mastery - Final Exam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .answer-box, #results-panel { display: none; }
+    .answers-visible .answer-box { display: block; }
+    .correct { background-color: #dcfce7 !important; border-color: #16a34a !important; }
+    .incorrect { background-color: #fee2e2 !important; border-color: #dc2626 !important; }
+    @media print {
+      .no-print { display: none !important; }
+      .shadow-lg, .shadow-md { box-shadow: none !important; }
+      body { background: white !important; color: black !important; }
+      .bg-gray-50, .bg-white, .bg-blue-50, .bg-green-50, .bg-yellow-50, #results-panel { background-color: white !important; }
+      .border-l-4 { border-left-width: 2px !important; }
+      textarea, input, select { border: 1px solid #ccc !important; background: transparent !important; }
+    }
+    textarea, input, select { resize: vertical; }
+    .fade-in { animation: fadeIn 0.5s ease-in; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 p-4 md:p-8 min-h-screen">
+
+  <!-- Controls -->
+  <div class="max-w-4xl mx-auto mb-6 flex flex-wrap gap-3 justify-center no-print">
+    <button onclick="toggleAnswers()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-medium transition shadow cursor-pointer">
+      👁️ Show / Hide Model Answers
+    </button>
+    <button onclick="window.print()" class="bg-gray-800 hover:bg-gray-900 text-white px-5 py-2 rounded-lg font-medium transition shadow cursor-pointer">
+      🖨️ Print / Save as PDF
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header class="max-w-4xl mx-auto bg-white p-6 rounded-xl shadow-md mb-8 border-l-4 border-blue-600">
+    <h1 class="text-2xl md:text-3xl font-bold text-gray-900">Microsoft Word Mastery - Final Practical Exam</h1>
+    <div class="mt-3 flex flex-wrap gap-4 text-sm text-gray-600">
+      <span>📅 Date: <input type="text" class="border-b border-gray-400 bg-transparent w-24"></span>
+      <span>👤 Name: <input type="text" id="studentName" class="border-b border-gray-400 bg-transparent w-32" placeholder="Enter name"></span>
+      <span>⏱️ Time: 60 min</span>
+      <span>📊 Total: 100 Marks</span>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto space-y-8">
+
+    <!-- PART 1 -->
+    <section class="bg-white p-6 rounded-xl shadow-md">
+      <h2 class="text-xl font-bold mb-4 text-blue-800">🔹 Part 1: Feature Identification (10 Marks)</h2>
+      <p class="mb-3 text-gray-600">Type the Word feature/tool name for each task (e.g., Styles, Mail Merge, Track Changes...)</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse border border-gray-200">
+          <thead class="bg-gray-100">
+            <tr><th class="border p-2 w-10">#</th><th class="border p-2 text-left">Task / Scenario</th><th class="border p-2 w-40">Your Answer</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="border p-2 text-center">1</td><td class="border p-2">Apply consistent heading formats throughout a 50-page report</td><td class="border p-2"><input type="text" id="p1q1" class="w-full p-1 border rounded text-sm"></td></tr>
+            <tr><td class="border p-2 text-center">2</td><td class="border p-2">Send personalized letters to 200 clients from one document</td><td class="border p-2"><input type="text" id="p1q2" class="w-full p-1 border rounded text-sm"></td></tr>
+            <tr><td class="border p-2 text-center">3</td><td class="border p-2">Show edits and comments from multiple reviewers</td><td class="border p-2"><input type="text" id="p1q3" class="w-full p-1 border rounded text-sm"></td></tr>
+            <tr><td class="border p-2 text-center">4</td><td class="border p-2">Create a clickable list of chapters with page numbers</td><td class="border p-2"><input type="text" id="p1q4" class="w-full p-1 border rounded text-sm"></td></tr>
+            <tr><td class="border p-2 text-center">5</td><td class="border p-2">Prevent others from editing specific sections of a document</td><td class="border p-2"><input type="text" id="p1q5" class="w-full p-1 border rounded text-sm"></td></tr>
+            <tr><td class="border p-2 text-center">6</td><td class="border p-2">Insert page numbers that restart at each section</td><td class="border p-2"><input type="text" id="p1q6" class="w-full p-1 border rounded text-sm"></td></tr>
+            <tr><td class="border p-2 text-center">7</td><td class="border p-2">Find synonyms to improve word choice while writing</td><td class="border p-2"><input type="text" id="p1q7" class="w-full p-1 border rounded text-sm"></td></tr>
+            <tr><td class="border p-2 text-center">8</td><td class="border p-2">Combine data from Excel into a Word table automatically</td><td class="border p-2"><input type="text" id="p1q8" class="w-full p-1 border rounded text-sm"></td></tr>
+            <tr><td class="border p-2 text-center">9</td><td class="border p-2">Add automatic citations and bibliography in APA format</td><td class="border p-2"><input type="text" id="p1q9" class="w-full p-1 border rounded text-sm"></td></tr>
+            <tr><td class="border p-2 text-center">10</td><td class="border p-2">Create a fillable form with text boxes and checkboxes</td><td class="border p-2"><input type="text" id="p1q10" class="w-full p-1 border rounded text-sm"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="answer-box mt-4 p-3 bg-green-50 border border-green-200 rounded text-sm text-green-800">
+        ✅ <strong>Model Answers:</strong> 1-Styles | 2-Mail Merge | 3-Track Changes | 4-Table of Contents | 5-Restrict Editing | 6-Section Breaks | 7-Thesaurus | 8-Insert Excel Object / Link | 9-Citations & Bibliography | 10-Content Controls / Developer Tab
+      </div>
+    </section>
+
+    <!-- PART 2 -->
+    <section class="bg-white p-6 rounded-xl shadow-md">
+      <h2 class="text-xl font-bold mb-4 text-blue-800">🔹 Part 2: Concept Application - MCQ (10 Marks)</h2>
+      <ol class="space-y-4 text-sm">
+        <li><strong>1.</strong> To quickly format all headings the same way, you should use:<br>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q1" value="a" class="mr-1"> a) Manual formatting</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q1" value="b" class="mr-1"> b) Styles</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q1" value="c" class="mr-1"> c) Themes</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q1" value="d" class="mr-1"> d) Templates</label>
+          <div class="answer-box text-green-700 mt-1 font-medium">✅ b</div>
+        </li>
+        <li><strong>2.</strong> Mail Merge requires TWO files. They are:<br>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q2" value="a" class="mr-1"> a) Word + PowerPoint</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q2" value="b" class="mr-1"> b) Word main document + data source (Excel/CSV)</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q2" value="c" class="mr-1"> c) Two Word documents</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q2" value="d" class="mr-1"> d) Word + PDF</label>
+          <div class="answer-box text-green-700 mt-1 font-medium">✅ b</div>
+        </li>
+        <li><strong>3.</strong> To see who made which edit in a shared document, enable:<br>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q3" value="a" class="mr-1"> a) Compare</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q3" value="b" class="mr-1"> b) Track Changes</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q3" value="c" class="mr-1"> c) Protect Document</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q3" value="d" class="mr-1"> d) Comments only</label>
+          <div class="answer-box text-green-700 mt-1 font-medium">✅ b</div>
+        </li>
+        <li><strong>4.</strong> To make a table of contents update automatically when pages change:<br>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q4" value="a" class="mr-1"> a) Type it manually</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q4" value="b" class="mr-1"> b) Use References → Table of Contents + Heading Styles</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q4" value="c" class="mr-1"> c) Insert → Page Numbers</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q4" value="d" class="mr-1"> d) Use bookmarks only</label>
+          <div class="answer-box text-green-700 mt-1 font-medium">✅ b</div>
+        </li>
+        <li><strong>5.</strong> The quickest way to apply the same formatting to multiple non-adjacent text selections:<br>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q5" value="a" class="mr-1"> a) Copy/Paste formatting</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q5" value="b" class="mr-1"> b) Format Painter (double-click to lock)</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q5" value="c" class="mr-1"> c) Styles pane</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q5" value="d" class="mr-1"> d) Find & Replace formatting</label>
+          <div class="answer-box text-green-700 mt-1 font-medium">✅ b</div>
+        </li>
+        <li><strong>6.</strong> To prevent accidental changes to a final document while allowing comments:<br>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q6" value="a" class="mr-1"> a) Save as PDF</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q6" value="b" class="mr-1"> b) Review → Protect → Allow only comments</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q6" value="c" class="mr-1"> c) Hide the ribbon</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q6" value="d" class="mr-1"> d) Use Read Mode</label>
+          <div class="answer-box text-green-700 mt-1 font-medium">✅ b</div>
+        </li>
+        <li><strong>7.</strong> To insert the current date that updates automatically every time the file opens:<br>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q7" value="a" class="mr-1"> a) Type it manually</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q7" value="b" class="mr-1"> b) Insert → Date & Time → Check "Update automatically"</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q7" value="c" class="mr-1"> c) Use a text box</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q7" value="d" class="mr-1"> d) Insert → Quick Parts → Field → SaveDate</label>
+          <div class="answer-box text-green-700 mt-1 font-medium">✅ b (or d)</div>
+        </li>
+        <li><strong>8.</strong> To create a professional resume that's easy to update later, best practice is:<br>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q8" value="a" class="mr-1"> a) Use a built-in Word template + Styles</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q8" value="b" class="mr-1"> b) Format everything manually with spaces</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q8" value="c" class="mr-1"> c) Save as image</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q8" value="d" class="mr-1"> d) Use tables for all layout</label>
+          <div class="answer-box text-green-700 mt-1 font-medium">✅ a</div>
+        </li>
+        <li><strong>9.</strong> Keyboard shortcut to save a document:<br>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q9" value="a" class="mr-1"> a) Ctrl+C</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q9" value="b" class="mr-1"> b) Ctrl+S</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q9" value="c" class="mr-1"> c) Ctrl+P</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q9" value="d" class="mr-1"> d) Ctrl+Z</label>
+          <div class="answer-box text-green-700 mt-1 font-medium">✅ b</div>
+        </li>
+        <li><strong>10.</strong> To export a Word document as a PDF while keeping hyperlinks clickable:<br>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q10" value="a" class="mr-1"> a) File → Save As → PDF (default options)</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q10" value="b" class="mr-1"> b) Print to PDF printer</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q10" value="c" class="mr-1"> c) Copy content to a new PDF file</label>
+          <label class="ml-4 cursor-pointer"><input type="radio" name="q10" value="d" class="mr-1"> d) Take screenshots</label>
+          <div class="answer-box text-green-700 mt-1 font-medium">✅ a</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PART 3 -->
+    <section class="bg-white p-6 rounded-xl shadow-md">
+      <h2 class="text-xl font-bold mb-4 text-blue-800">🔹 Part 3: Practical Scenarios (15 Marks)</h2>
+      <div class="bg-blue-50 p-4 rounded-lg mb-4 border border-blue-200 text-sm">
+        <strong>Scenario: You're preparing a 30-page business report</strong><br>
+        The report needs: consistent heading styles, automatic table of contents, page numbers restarting at each section, citations in APA, tracked changes from your manager, and final export to PDF with clickable links.
+      </div>
+      <ol class="space-y-4 text-sm">
+        <li>Which feature ensures all "Chapter Titles" look identical and can be updated globally?<br>
+          <textarea id="p3q1" class="w-full mt-1 p-2 border rounded h-12 text-sm" placeholder="Your answer..."></textarea>
+          <div class="answer-box text-green-700 mt-1">✅ Styles (Heading 1, Heading 2...) - allows global formatting updates.</div>
+        </li>
+        <li>How do you generate a clickable table of contents that updates when content moves?<br>
+          <textarea id="p3q2" class="w-full mt-1 p-2 border rounded h-12 text-sm" placeholder="Your answer..."></textarea>
+          <div class="answer-box text-green-700 mt-1">✅ References → Table of Contents (after applying Heading Styles). Right-click → Update Field.</div>
+        </li>
+        <li>Your manager sends edits. How do you review them without losing original content?<br>
+          <textarea id="p3q3" class="w-full mt-1 p-2 border rounded h-12 text-sm" placeholder="Your answer..."></textarea>
+          <div class="answer-box text-green-700 mt-1">✅ Review → Track Changes (shows insertions/deletions) + Comments for notes. Use Accept/Reject to finalize.</div>
+        </li>
+        <li>The report has 3 sections. How do you make page numbers restart at "1" for Section 2?<br>
+          <textarea id="p3q4" class="w-full mt-1 p-2 border rounded h-12 text-sm" placeholder="Your answer..."></textarea>
+          <div class="answer-box text-green-700 mt-1">✅ Insert Section Break (Next Page) → Double-click footer → Page Number → Format Page Numbers → Start at: 1.</div>
+        </li>
+        <li>Final step: Export to PDF while keeping hyperlinks (e.g., to websites) clickable. How?<br>
+          <textarea id="p3q5" class="w-full mt-1 p-2 border rounded h-12 text-sm" placeholder="Your answer..."></textarea>
+          <div class="answer-box text-green-700 mt-1">✅ File → Save As → PDF → Options → Ensure "Create bookmarks using: Headings" and "Document structure tags" are checked.</div>
+        </li>
+      </ol>
+    </section>
+        <!-- PART 4 -->
+    <section class="bg-white p-6 rounded-xl shadow-md">
+      <h2 class="text-xl font-bold mb-4 text-blue-800">🔹 Part 4: Hands-On Problems (50 Marks)</h2>
+      <div class="grid gap-6">
+        <div class="border-l-4 border-indigo-500 pl-4">
+          <strong>Problem 1: Formatting (5M)</strong>
+          <p class="text-sm mt-1">You need to make all "Product Names" bold, blue, 14pt. Fastest method for 50 occurrences?</p>
+          <textarea id="p4q1" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Feature name or steps..."></textarea>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ Find & Replace (Ctrl+H) → Format → Font → Apply to all</div>
+        </div>
+        <div class="border-l-4 border-indigo-500 pl-4">
+          <strong>Problem 2: Mail Merge (5M)</strong>
+          <p class="text-sm mt-1">You have Excel file with 100 names/addresses. How many documents are created after Mail Merge?</p>
+          <textarea id="p4q2" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Number only"></textarea>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ 100 (one personalized document per record)</div>
+        </div>
+        <div class="border-l-4 border-indigo-500 pl-4">
+          <strong>Problem 3: Page Layout (5M)</strong>
+          <p class="text-sm mt-1">Document has mixed portrait/landscape pages. What must you insert between them?</p>
+          <textarea id="p4q3" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Feature name..."></textarea>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ Section Break (Next Page)</div>
+        </div>
+        <div class="border-l-4 border-indigo-500 pl-4">
+          <strong>Problem 4: References (5M)</strong>
+          <p class="text-sm mt-1">After adding 5 citations, how do you generate the bibliography automatically?</p>
+          <textarea id="p4q4" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Steps or feature..."></textarea>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ References → Bibliography → Choose style (APA/MLA)</div>
+        </div>
+        <div class="border-l-4 border-indigo-500 pl-4">
+          <strong>Problem 5: Review Tools (5M)</strong>
+          <p class="text-sm mt-1">How do you accept ALL changes from Track Changes at once?</p>
+          <textarea id="p4q5" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Steps..."></textarea>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ Review → Accept → Accept All Changes</div>
+        </div>
+        <div class="border-l-4 border-indigo-500 pl-4">
+          <strong>Problem 6: Tables (5M)</strong>
+          <p class="text-sm mt-1">You have a 5x4 table. How do you make the first row repeat at the top of each page if table spans pages?</p>
+          <textarea id="p4q6" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Feature name..."></textarea>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ Table Properties → Row → Check "Repeat as header row at the top of each page"</div>
+        </div>
+        <div class="border-l-4 border-indigo-500 pl-4">
+          <strong>Problem 7: Navigation (5M)</strong>
+          <p class="text-sm mt-1">Keyboard shortcut to jump to a specific page number?</p>
+          <textarea id="p4q7" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Shortcut..."></textarea>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ Ctrl+G (or F5) → Go To → Page → Enter number</div>
+        </div>
+        <div class="border-l-4 border-indigo-500 pl-4">
+          <strong>Problem 8: Collaboration (5M)</strong>
+          <p class="text-sm mt-1">How do you prevent others from editing the document but allow them to add comments?</p>
+          <textarea id="p4q8" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Steps..."></textarea>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ Review → Protect → Restrict Editing → Allow only comments</div>
+        </div>
+        <div class="border-l-4 border-indigo-500 pl-4">
+          <strong>Problem 9: Accessibility (5M)</strong>
+          <p class="text-sm mt-1">Which feature checks if your document is readable for people using screen readers?</p>
+          <textarea id="p4q9" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Feature name..."></textarea>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ Review → Check Accessibility (or File → Info → Check for Issues)</div>
+        </div>
+        <div class="border-l-4 border-indigo-500 pl-4">
+          <strong>Problem 10: Shortcuts (5M)</strong>
+          <p class="text-sm mt-1">Keyboard shortcut to apply Bold formatting to selected text?</p>
+          <textarea id="p4q10" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Shortcut..."></textarea>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ Ctrl+B</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 5 -->
+    <section class="bg-white p-6 rounded-xl shadow-md">
+      <h2 class="text-xl font-bold mb-4 text-blue-800">🔹 Part 5: Critical Thinking (15 Marks)</h2>
+      <ol class="space-y-4 text-sm">
+        <li><strong>Why use Styles instead of manual formatting for a long document?</strong> Give 2 practical benefits.<br>
+          <textarea id="p5q1" class="w-full mt-1 p-2 border rounded h-20 text-sm" placeholder="Your answer..."></textarea>
+          <div class="answer-box text-green-700 mt-1">✅ 1) Global updates: change one style → all instances update. 2) Enables auto TOC, navigation pane, consistent formatting.</div>
+        </li>
+        <li><strong>When would you use Section Breaks vs Page Breaks?</strong> Give one example for each.<br>
+          <textarea id="p5q2" class="w-full mt-1 p-2 border rounded h-20 text-sm" placeholder="Your answer..."></textarea>
+          <div class="answer-box text-green-700 mt-1">✅ Section Break: Different headers/footers or page orientation in same document. Page Break: Simply start new page without changing layout settings.</div>
+        </li>
+        <li><strong>You're sending a contract via email. What 3 Word features ensure professionalism and security?</strong><br>
+          <textarea id="p5q3" class="w-full mt-1 p-2 border rounded h-20 text-sm" placeholder="Your answer..."></textarea>
+          <div class="answer-box text-green-700 mt-1">✅ 1) Restrict Editing (prevent unauthorized changes). 2) Digital Signature / Mark as Final. 3) Export to PDF (preserves formatting, prevents easy editing).</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Submit Button -->
+    <div class="text-center no-print">
+      <button onclick="gradeExam()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-lg px-8 py-3 rounded-xl font-bold shadow-lg transition transform hover:scale-105 cursor-pointer">
+        📝 Submit & Auto-Grade Exam
+      </button>
+      <p class="text-xs text-gray-500 mt-2">Results appear instantly. Open-ended answers use keyword matching.</p>
+      <button id="sendEmailBtn" onclick="sendResultsToEmail()" class="mt-4 bg-indigo-600 hover:bg-indigo-700 text-white text-lg px-8 py-3 rounded-xl font-bold shadow-lg transition transform hover:scale-105 cursor-pointer hidden">
+        📧 Send Results to My Gmail
+      </button>
+      <p id="emailStatus" class="text-sm mt-2 text-center font-medium"></p>
+    </div>
+
+  </main>
+
+  <!-- Results Panel -->
+  <div id="results-panel" class="max-w-4xl mx-auto mt-8 bg-white p-6 rounded-xl shadow-lg border-t-4 border-emerald-500 fade-in no-print">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">📊 Exam Results</h2>
+    <div class="grid md:grid-cols-2 gap-4 mb-6">
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <p class="text-sm text-gray-600">Student</p>
+        <p id="res-name" class="font-semibold text-lg">-</p>
+      </div>
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <p class="text-sm text-gray-600">Total Score</p>
+        <p id="res-total" class="font-bold text-2xl text-emerald-600">0 / 100</p>
+      </div>
+    </div>
+    <div id="breakdown" class="space-y-2 text-sm mb-6"></div>
+    <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800">
+       <strong>Note:</strong> MCQ & numerical answers graded exactly. Text answers checked for Word-related keywords. Review highlighted fields for feedback.
+    </div>
+    <button onclick="window.print()" class="mt-4 bg-gray-700 hover:bg-gray-800 text-white px-5 py-2 rounded-lg cursor-pointer">🖨️ Print Results</button>
+  </div>
+
+  <footer class="max-w-4xl mx-auto mt-10 mb-8 text-center text-gray-500 text-sm no-print">
+    © Microsoft Word Mastery Exam | Auto-Grading | GitHub Pages Compatible
+  </footer>
+
+  <script>
+    // Initialize EmailJS (replace with your actual public key)
+    // emailjs.init("YOUR_PUBLIC_KEY");
+
+    function toggleAnswers() {
+      document.body.classList.toggle('answers-visible');
+    }
+
+    function gradeExam() {
+      const name = document.getElementById('studentName').value || 'Student';
+      let total = 0;
+      const breakdown = [];
+
+      // Part 1: Feature Identification (10 marks)
+      const p1Answers = ['styles','mail merge','track changes','table of contents','restrict editing','section break','thesaurus','excel','citation','content control'];
+      let p1Score = 0;
+      for(let i=1; i<=10; i++){
+        const val = document.getElementById(`p1q${i}`).value.trim().toLowerCase();
+        const match = p1Answers[i-1].split('/').some(k => val.includes(k)) || val.includes(p1Answers[i-1].substring(0,4));
+        if(match) p1Score++;
+        highlightField(`p1q${i}`, match);
+      }
+      total += p1Score;
+      breakdown.push(`<div class="flex justify-between"><span>Part 1: Features</span><span class="font-bold">${p1Score}/10</span></div>`);
+
+      // Part 2: MCQ (10 marks)
+      const p2Answers = ['b','b','b','b','b','b','b','a','b','a'];
+      let p2Score = 0;
+      for(let i=1; i<=10; i++){
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        const match = selected && selected.value === p2Answers[i-1];
+        if(match) p2Score++;
+        const li = document.querySelector(`input[name="q${i}"]`).closest('li');
+        li.classList.add(match ? 'correct' : 'incorrect');
+      }
+      total += p2Score;
+      breakdown.push(`<div class="flex justify-between"><span>Part 2: MCQ</span><span class="font-bold">${p2Score}/10</span></div>`);
+
+      // Part 3: Scenarios (15 marks) - Keyword matching
+      const p3Keywords = [
+        ['style','heading','format','global','update'],
+        ['reference','table of content','toc','heading','update'],
+        ['track change','review','comment','accept','reject'],
+        ['section break','page number','restart','format'],
+        ['pdf','save as','export','hyperlink','option']
+      ];
+      let p3Score = 0;
+      for(let i=1; i<=5; i++){
+        const txt = document.getElementById(`p3q${i}`).value.toLowerCase();
+        const matchCount = p3Keywords[i-1].filter(k => txt.includes(k)).length;
+        const qScore = Math.min(3, matchCount >= 2 ? 3 : matchCount === 1 ? 1.5 : 0);
+        p3Score += qScore;
+        highlightField(`p3q${i}`, qScore >= 1.5);
+      }
+      total += p3Score;
+      breakdown.push(`<div class="flex justify-between"><span>Part 3: Scenarios</span><span class="font-bold">${p3Score.toFixed(1)}/15</span></div>`);
+
+      // Part 4: Hands-On (50 marks) - Mixed matching
+      const p4Answers = [
+        ['find','replace','format','ctrl+h'],
+        '100',
+        ['section','break','next page'],
+        ['reference','bibliography','style'],
+        ['review','accept','all'],
+        ['header','repeat','row','table property'],
+        ['ctrl+g','f5','go to','page'],
+        ['restrict','editing','comment','protect'],
+        ['accessibility','check','screen reader'],
+        ['ctrl+b','bold']
+      ];
+      let p4Score = 0;
+      for(let i=1; i<=10; i++){
+        const val = document.getElementById(`p4q${i}`).value.toLowerCase();
+        const correct = p4Answers[i-1];
+        let match = false;
+        
+        if(Array.isArray(correct)){
+          match = correct.some(k => val.includes(k));
+        } else if(typeof correct === 'number'){
+          const num = parseFloat(val.replace(/[^0-9.]/g,''));
+          match = Math.abs(num - correct) < 1;
+        } else {
+          match = val.includes(correct.toLowerCase());
+        }
+        
+        if(match) p4Score += 5;
+        highlightField(`p4q${i}`, match);
+      }
+      total += p4Score;
+      breakdown.push(`<div class="flex justify-between"><span>Part 4: Hands-On</span><span class="font-bold">${p4Score}/50</span></div>`);
+
+      // Part 5: Critical Thinking (15 marks)
+      const p5Keywords = [
+        ['style','global','update','toc','navigation','consistent'],
+        ['section','break','header','footer','orientation','page break','layout'],
+        ['restrict','editing','pdf','signature','final','protect','security']
+      ];
+      let p5Score = 0;
+      for(let i=1; i<=3; i++){
+        const txt = document.getElementById(`p5q${i}`).value.toLowerCase();
+        const matchCount = p5Keywords[i-1].filter(k => txt.includes(k)).length;
+        const qScore = Math.min(5, matchCount >= 3 ? 5 : matchCount >= 1 ? 2.5 : 0);
+        p5Score += qScore;
+        highlightField(`p5q${i}`, qScore >= 2.5);
+      }
+      total += p5Score;
+      breakdown.push(`<div class="flex justify-between"><span>Part 5: Critical Thinking</span><span class="font-bold">${p5Score.toFixed(1)}/15</span></div>`);
+
+      // Show Results
+      document.getElementById('res-name').textContent = name;
+      document.getElementById('res-total').textContent = `${total.toFixed(1)} / 100`;
+      document.getElementById('breakdown').innerHTML = breakdown.join('');
+      document.getElementById('results-panel').style.display = 'block';
+      document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth' });
+      
+      // Show email button
+      document.getElementById('sendEmailBtn').classList.remove('hidden');
+    }
+
+    function highlightField(id, isCorrect) {
+      const el = document.getElementById(id);
+      el.classList.remove('correct', 'incorrect');
+      el.classList.add(isCorrect ? 'correct' : 'incorrect');
+    }
+
+    function sendResultsToEmail() {
+      const btn = document.getElementById('sendEmailBtn');
+      const status = document.getElementById('emailStatus');
+      btn.disabled = true;
+      btn.textContent = '⏳ Sending...';
+      status.textContent = '';
+
+      const name = document.getElementById('studentName').value || 'N/A';
+      const date = document.querySelector('input[type="text"]').value || new Date().toLocaleDateString();
+      const score = document.getElementById('res-total').textContent;
+
+      let answersHTML = '<table border="1" cellpadding="4" cellspacing="0" style="border-collapse:collapse; width:100%; font-family:Arial; font-size:13px;">';
+      answersHTML += '<tr style="background:#e5e7eb;"><th>Section</th><th>Question</th><th>Answer</th></tr>';
+      
+      for(let i=1; i<=10; i++) answersHTML += `<tr><td>Part 1</td><td>Q${i}</td><td>${document.getElementById(`p1q${i}`).value || '-'}</td></tr>`;
+      for(let i=1; i<=10; i++) {
+        const sel = document.querySelector(`input[name="q${i}"]:checked`);
+        answersHTML += `<tr><td>Part 2</td><td>MCQ ${i}</td><td>${sel ? sel.value.toUpperCase() : '-'}</td></tr>`;
+      }
+      for(let i=1; i<=5; i++) answersHTML += `<tr><td>Part 3</td><td>Scenario ${i}</td><td>${document.getElementById(`p3q${i}`).value || '-'}</td></tr>`;
+      for(let i=1; i<=10; i++) answersHTML += `<tr><td>Part 4</td><td>Problem ${i}</td><td>${document.getElementById(`p4q${i}`).value || '-'}</td></tr>`;
+      for(let i=1; i<=3; i++) answersHTML += `<tr><td>Part 5</td><td>Critical ${i}</td><td>${document.getElementById(`p5q${i}`).value || '-'}</td></tr>`;
+      answersHTML += '</table>';
+
+      const templateParams = {
+        to_email: 'YOUR_GMAIL@gmail.com', // ← Replace with your email
+        student_name: name,
+        exam_date: date,
+        total_score: score,
+        answers_table: answersHTML
+      };
+
+      // Replace with your actual EmailJS credentials
+      emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams, 'YOUR_PUBLIC_KEY')
+        .then(() => {
+          status.textContent = '✅ Sent successfully! Check your Gmail.';
+          status.style.color = '#059669';
+          btn.textContent = '✓ Sent';
+        })
+        .catch(err => {
+          status.textContent = '❌ Failed. Check console or setup.';
+          status.style.color = '#dc2626';
+          btn.disabled = false;
+          btn.textContent = '📧 Retry Send';
+          console.error('EmailJS Error:', err);
+        });
+    }
+  </script>
+</body>
+</html>

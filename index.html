@@ -19,9 +19,9 @@
       body { background: white !important; color: black !important; }
       .bg-gray-50, .bg-white, .bg-blue-50, .bg-green-50, .bg-yellow-50, #results-panel { background-color: white !important; }
       .border-l-4 { border-left-width: 2px !important; }
-      textarea, input, select { border: 1px solid #ccc !important; background: transparent !important; }
+      textarea, input { border: 1px solid #ccc !important; background: transparent !important; }
     }
-    textarea, input, select { resize: vertical; }
+    textarea, input { resize: vertical; }
     .fade-in { animation: fadeIn 0.5s ease-in; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   </style>
@@ -34,7 +34,7 @@
       👁️ Show / Hide Model Answers
     </button>
     <button onclick="window.print()" class="bg-gray-800 hover:bg-gray-900 text-white px-5 py-2 rounded-lg font-medium transition shadow cursor-pointer">
-      🖨️ Print / Save as PDF
+      ️ Print / Save as PDF
     </button>
   </div>
 
@@ -44,7 +44,7 @@
     <div class="mt-3 flex flex-wrap gap-4 text-sm text-gray-600">
       <span>📅 Date: <input type="text" class="border-b border-gray-400 bg-transparent w-24"></span>
       <span>👤 Name: <input type="text" id="studentName" class="border-b border-gray-400 bg-transparent w-32" placeholder="Enter name"></span>
-      <span>⏱️ Time: 60 min</span>
+      <span>️ Time: 60 min</span>
       <span>📊 Total: 100 Marks</span>
     </div>
   </header>
@@ -54,7 +54,7 @@
     <!-- PART 1 -->
     <section class="bg-white p-6 rounded-xl shadow-md">
       <h2 class="text-xl font-bold mb-4 text-blue-800">🔹 Part 1: Feature Identification (10 Marks)</h2>
-      <p class="mb-3 text-gray-600">Type the Word feature/tool name for each task (e.g., Styles, Mail Merge, Track Changes...)</p>
+      <p class="mb-3 text-gray-600">Type the Word feature/tool name for each task.</p>
       <div class="overflow-x-auto">
         <table class="w-full text-sm border-collapse border border-gray-200">
           <thead class="bg-gray-100">
@@ -75,7 +75,7 @@
         </table>
       </div>
       <div class="answer-box mt-4 p-3 bg-green-50 border border-green-200 rounded text-sm text-green-800">
-        ✅ <strong>Model Answers:</strong> 1-Styles | 2-Mail Merge | 3-Track Changes | 4-Table of Contents | 5-Restrict Editing | 6-Section Breaks | 7-Thesaurus | 8-Insert Excel Object / Link | 9-Citations & Bibliography | 10-Content Controls / Developer Tab
+        ✅ <strong>Model Answers:</strong> 1-Styles | 2-Mail Merge | 3-Track Changes | 4-Table of Contents | 5-Restrict Editing | 6-Section Breaks | 7-Thesaurus | 8-Insert Excel Object/Link | 9-Citations & Bibliography | 10-Content Controls / Developer Tab
       </div>
     </section>
 
@@ -130,7 +130,7 @@
           <label class="ml-4 cursor-pointer"><input type="radio" name="q7" value="b" class="mr-1"> b) Insert → Date & Time → Check "Update automatically"</label>
           <label class="ml-4 cursor-pointer"><input type="radio" name="q7" value="c" class="mr-1"> c) Use a text box</label>
           <label class="ml-4 cursor-pointer"><input type="radio" name="q7" value="d" class="mr-1"> d) Insert → Quick Parts → Field → SaveDate</label>
-          <div class="answer-box text-green-700 mt-1 font-medium">✅ b (or d)</div>
+          <div class="answer-box text-green-700 mt-1 font-medium">✅ b</div>
         </li>
         <li><strong>8.</strong> To create a professional resume that's easy to update later, best practice is:<br>
           <label class="ml-4 cursor-pointer"><input type="radio" name="q8" value="a" class="mr-1"> a) Use a built-in Word template + Styles</label>
@@ -158,7 +158,7 @@
 
     <!-- PART 3 -->
     <section class="bg-white p-6 rounded-xl shadow-md">
-      <h2 class="text-xl font-bold mb-4 text-blue-800">🔹 Part 3: Practical Scenarios (15 Marks)</h2>
+      <h2 class="text-xl font-bold mb-4 text-blue-800"> Part 3: Practical Scenarios (15 Marks)</h2>
       <div class="bg-blue-50 p-4 rounded-lg mb-4 border border-blue-200 text-sm">
         <strong>Scenario: You're preparing a 30-page business report</strong><br>
         The report needs: consistent heading styles, automatic table of contents, page numbers restarting at each section, citations in APA, tracked changes from your manager, and final export to PDF with clickable links.
@@ -186,7 +186,8 @@
         </li>
       </ol>
     </section>
-        <!-- PART 4 -->
+
+    <!-- PART 4 -->
     <section class="bg-white p-6 rounded-xl shadow-md">
       <h2 class="text-xl font-bold mb-4 text-blue-800">🔹 Part 4: Hands-On Problems (50 Marks)</h2>
       <div class="grid gap-6">
@@ -200,7 +201,7 @@
           <strong>Problem 2: Mail Merge (5M)</strong>
           <p class="text-sm mt-1">You have Excel file with 100 names/addresses. How many documents are created after Mail Merge?</p>
           <textarea id="p4q2" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Number only"></textarea>
-          <div class="answer-box text-green-700 mt-2 text-sm">✅ 100 (one personalized document per record)</div>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ 100</div>
         </div>
         <div class="border-l-4 border-indigo-500 pl-4">
           <strong>Problem 3: Page Layout (5M)</strong>
@@ -224,25 +225,25 @@
           <strong>Problem 6: Tables (5M)</strong>
           <p class="text-sm mt-1">You have a 5x4 table. How do you make the first row repeat at the top of each page if table spans pages?</p>
           <textarea id="p4q6" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Feature name..."></textarea>
-          <div class="answer-box text-green-700 mt-2 text-sm">✅ Table Properties → Row → Check "Repeat as header row at the top of each page"</div>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ Table Properties → Row → Check "Repeat as header row"</div>
         </div>
         <div class="border-l-4 border-indigo-500 pl-4">
           <strong>Problem 7: Navigation (5M)</strong>
           <p class="text-sm mt-1">Keyboard shortcut to jump to a specific page number?</p>
           <textarea id="p4q7" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Shortcut..."></textarea>
-          <div class="answer-box text-green-700 mt-2 text-sm">✅ Ctrl+G (or F5) → Go To → Page → Enter number</div>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ Ctrl+G (or F5)</div>
         </div>
         <div class="border-l-4 border-indigo-500 pl-4">
           <strong>Problem 8: Collaboration (5M)</strong>
           <p class="text-sm mt-1">How do you prevent others from editing the document but allow them to add comments?</p>
           <textarea id="p4q8" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Steps..."></textarea>
-          <div class="answer-box text-green-700 mt-2 text-sm">✅ Review → Protect → Restrict Editing → Allow only comments</div>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ Review → Restrict Editing → Allow only comments</div>
         </div>
         <div class="border-l-4 border-indigo-500 pl-4">
           <strong>Problem 9: Accessibility (5M)</strong>
           <p class="text-sm mt-1">Which feature checks if your document is readable for people using screen readers?</p>
           <textarea id="p4q9" class="w-full mt-2 p-2 border rounded h-12 text-sm" placeholder="Feature name..."></textarea>
-          <div class="answer-box text-green-700 mt-2 text-sm">✅ Review → Check Accessibility (or File → Info → Check for Issues)</div>
+          <div class="answer-box text-green-700 mt-2 text-sm">✅ Review → Check Accessibility</div>
         </div>
         <div class="border-l-4 border-indigo-500 pl-4">
           <strong>Problem 10: Shortcuts (5M)</strong>
@@ -263,16 +264,16 @@
         </li>
         <li><strong>When would you use Section Breaks vs Page Breaks?</strong> Give one example for each.<br>
           <textarea id="p5q2" class="w-full mt-1 p-2 border rounded h-20 text-sm" placeholder="Your answer..."></textarea>
-          <div class="answer-box text-green-700 mt-1">✅ Section Break: Different headers/footers or page orientation in same document. Page Break: Simply start new page without changing layout settings.</div>
+          <div class="answer-box text-green-700 mt-1">✅ Section Break: Different headers/footers or page orientation. Page Break: Simply start new page without changing layout settings.</div>
         </li>
         <li><strong>You're sending a contract via email. What 3 Word features ensure professionalism and security?</strong><br>
           <textarea id="p5q3" class="w-full mt-1 p-2 border rounded h-20 text-sm" placeholder="Your answer..."></textarea>
-          <div class="answer-box text-green-700 mt-1">✅ 1) Restrict Editing (prevent unauthorized changes). 2) Digital Signature / Mark as Final. 3) Export to PDF (preserves formatting, prevents easy editing).</div>
+          <div class="answer-box text-green-700 mt-1">✅ 1) Restrict Editing. 2) Digital Signature / Mark as Final. 3) Export to PDF.</div>
         </li>
       </ol>
     </section>
 
-    <!-- Submit Button -->
+    <!-- Submit & Email Buttons -->
     <div class="text-center no-print">
       <button onclick="gradeExam()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-lg px-8 py-3 rounded-xl font-bold shadow-lg transition transform hover:scale-105 cursor-pointer">
         📝 Submit & Auto-Grade Exam
@@ -303,7 +304,7 @@
     <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800">
        <strong>Note:</strong> MCQ & numerical answers graded exactly. Text answers checked for Word-related keywords. Review highlighted fields for feedback.
     </div>
-    <button onclick="window.print()" class="mt-4 bg-gray-700 hover:bg-gray-800 text-white px-5 py-2 rounded-lg cursor-pointer">🖨️ Print Results</button>
+    <button onclick="window.print()" class="mt-4 bg-gray-700 hover:bg-gray-800 text-white px-5 py-2 rounded-lg cursor-pointer">️ Print Results</button>
   </div>
 
   <footer class="max-w-4xl mx-auto mt-10 mb-8 text-center text-gray-500 text-sm no-print">
@@ -311,8 +312,19 @@
   </footer>
 
   <script>
-    // Initialize EmailJS (replace with your actual public key)
-    // emailjs.init("YOUR_PUBLIC_KEY");
+    // ============================================================
+    // ⚠️ STEP 1: REPLACE WITH YOUR EMAILJS CREDENTIALS
+    // ============================================================
+    const PUBLIC_KEY = "Rb3Lq8tXaFmc5YHUH";       // From EmailJS Account > API Keys
+    const SERVICE_ID = "service_w15m64i";       // e.g., service_w15m64i
+    const TEMPLATE_ID = "template_o5vmgmv";     // e.g., template_xyz789
+    const TARGET_EMAIL = "mohammedhesham872@gmail.com"; // Your Gmail address
+    // ============================================================
+
+    // Initialize EmailJS
+    (function(){
+        emailjs.init(PUBLIC_KEY);
+    })();
 
     function toggleAnswers() {
       document.body.classList.toggle('answers-visible');
@@ -328,7 +340,7 @@
       let p1Score = 0;
       for(let i=1; i<=10; i++){
         const val = document.getElementById(`p1q${i}`).value.trim().toLowerCase();
-        const match = p1Answers[i-1].split('/').some(k => val.includes(k)) || val.includes(p1Answers[i-1].substring(0,4));
+        const match = p1Answers[i-1].includes(val) || val.includes(p1Answers[i-1].substring(0,4));
         if(match) p1Score++;
         highlightField(`p1q${i}`, match);
       }
@@ -367,7 +379,7 @@
       total += p3Score;
       breakdown.push(`<div class="flex justify-between"><span>Part 3: Scenarios</span><span class="font-bold">${p3Score.toFixed(1)}/15</span></div>`);
 
-      // Part 4: Hands-On (50 marks) - Mixed matching
+      // Part 4: Hands-On (50 marks)
       const p4Answers = [
         ['find','replace','format','ctrl+h'],
         '100',
@@ -422,8 +434,10 @@
       document.getElementById('res-name').textContent = name;
       document.getElementById('res-total').textContent = `${total.toFixed(1)} / 100`;
       document.getElementById('breakdown').innerHTML = breakdown.join('');
-      document.getElementById('results-panel').style.display = 'block';
-      document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth' });
+      
+      const panel = document.getElementById('results-panel');
+      panel.style.display = 'block';
+      panel.scrollIntoView({ behavior: 'smooth' });
       
       // Show email button
       document.getElementById('sendEmailBtn').classList.remove('hidden');
@@ -439,36 +453,40 @@
       const btn = document.getElementById('sendEmailBtn');
       const status = document.getElementById('emailStatus');
       btn.disabled = true;
-      btn.textContent = '⏳ Sending...';
+      btn.textContent = ' Sending...';
       status.textContent = '';
 
       const name = document.getElementById('studentName').value || 'N/A';
       const date = document.querySelector('input[type="text"]').value || new Date().toLocaleDateString();
       const score = document.getElementById('res-total').textContent;
 
-      let answersHTML = '<table border="1" cellpadding="4" cellspacing="0" style="border-collapse:collapse; width:100%; font-family:Arial; font-size:13px;">';
-      answersHTML += '<tr style="background:#e5e7eb;"><th>Section</th><th>Question</th><th>Answer</th></tr>';
+      // Generate clean HTML table for email
+      let answersHTML = `<table style="border:1px solid #e5e7eb; border-collapse:collapse; width:100%; font-family:Arial, sans-serif; font-size:13px; color:#1f2937;">
+        <tr style="background:#f3f4f6; font-weight:bold;">
+          <th style="border:1px solid #e5e7eb; padding:8px; text-align:left;">Part</th>
+          <th style="border:1px solid #e5e7eb; padding:8px; text-align:left;">Question</th>
+          <th style="border:1px solid #e5e7eb; padding:8px; text-align:left;">Student Answer</th>
+        </tr>`;
       
-      for(let i=1; i<=10; i++) answersHTML += `<tr><td>Part 1</td><td>Q${i}</td><td>${document.getElementById(`p1q${i}`).value || '-'}</td></tr>`;
+      for(let i=1; i<=10; i++) answersHTML += `<tr><td style="border:1px solid #e5e7eb; padding:6px;">Part 1</td><td style="border:1px solid #e5e7eb; padding:6px;">Q${i}</td><td style="border:1px solid #e5e7eb; padding:6px;">${document.getElementById(`p1q${i}`).value || '-'}</td></tr>`;
       for(let i=1; i<=10; i++) {
         const sel = document.querySelector(`input[name="q${i}"]:checked`);
-        answersHTML += `<tr><td>Part 2</td><td>MCQ ${i}</td><td>${sel ? sel.value.toUpperCase() : '-'}</td></tr>`;
+        answersHTML += `<tr><td style="border:1px solid #e5e7eb; padding:6px;">Part 2</td><td style="border:1px solid #e5e7eb; padding:6px;">MCQ ${i}</td><td style="border:1px solid #e5e7eb; padding:6px;">${sel ? sel.value.toUpperCase() : '-'}</td></tr>`;
       }
-      for(let i=1; i<=5; i++) answersHTML += `<tr><td>Part 3</td><td>Scenario ${i}</td><td>${document.getElementById(`p3q${i}`).value || '-'}</td></tr>`;
-      for(let i=1; i<=10; i++) answersHTML += `<tr><td>Part 4</td><td>Problem ${i}</td><td>${document.getElementById(`p4q${i}`).value || '-'}</td></tr>`;
-      for(let i=1; i<=3; i++) answersHTML += `<tr><td>Part 5</td><td>Critical ${i}</td><td>${document.getElementById(`p5q${i}`).value || '-'}</td></tr>`;
+      for(let i=1; i<=5; i++) answersHTML += `<tr><td style="border:1px solid #e5e7eb; padding:6px;">Part 3</td><td style="border:1px solid #e5e7eb; padding:6px;">Scenario ${i}</td><td style="border:1px solid #e5e7eb; padding:6px;">${document.getElementById(`p3q${i}`).value || '-'}</td></tr>`;
+      for(let i=1; i<=10; i++) answersHTML += `<tr><td style="border:1px solid #e5e7eb; padding:6px;">Part 4</td><td style="border:1px solid #e5e7eb; padding:6px;">Problem ${i}</td><td style="border:1px solid #e5e7eb; padding:6px;">${document.getElementById(`p4q${i}`).value || '-'}</td></tr>`;
+      for(let i=1; i<=3; i++) answersHTML += `<tr><td style="border:1px solid #e5e7eb; padding:6px;">Part 5</td><td style="border:1px solid #e5e7eb; padding:6px;">Critical ${i}</td><td style="border:1px solid #e5e7eb; padding:6px;">${document.getElementById(`p5q${i}`).value || '-'}</td></tr>`;
       answersHTML += '</table>';
 
       const templateParams = {
-        to_email: 'YOUR_GMAIL@gmail.com', // ← Replace with your email
+        to_email: TARGET_EMAIL,
         student_name: name,
         exam_date: date,
         total_score: score,
         answers_table: answersHTML
       };
 
-      // Replace with your actual EmailJS credentials
-      emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams, 'YOUR_PUBLIC_KEY')
+      emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
         .then(() => {
           status.textContent = '✅ Sent successfully! Check your Gmail.';
           status.style.color = '#059669';
